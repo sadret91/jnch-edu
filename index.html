@@ -417,6 +417,9 @@ const deptView=i=>{
 const ROLES=["청년","집사","권사"],DEPTS=D.filter(d=>d.id!=="young");
 $("#roleOpts").innerHTML=ROLES.map(r=>`<label><input type="radio" name="role" value="${r}"><span>${r}</span></label>`).join("");
 $("#deptOpts").innerHTML=DEPTS.map(d=>`<label><input type="checkbox" name="dept" value="${d.name}"><span>${d.name}</span></label>`).join("");
+const ph=document.querySelector('#tf input[name="phone"]');
+const fmt=v=>{const d=v.replace(/\D/g,"").slice(0,11);if(d.length<4)return d;if(d.length<8)return d.slice(0,3)+"-"+d.slice(3);return d.length===11?d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7):d.slice(0,3)+"-"+d.slice(3,6)+"-"+d.slice(6)};
+ph.maxLength=13;ph.addEventListener("input",()=>{ph.value=fmt(ph.value)});
 const tf=$("#tf"),fn=$("#formNote"),say=(t,c)=>{fn.textContent=t;fn.className="note "+(c||"")};
 const ready=GFORM.action.startsWith("https://docs.google.com/forms/")&&GFORM.name&&GFORM.role&&GFORM.age&&GFORM.phone&&GFORM.dept;
 if(!ready)say("신청서 연결을 준비하고 있습니다. 곧 신청하실 수 있습니다.");
@@ -424,6 +427,7 @@ tf.addEventListener("submit",async e=>{
  e.preventDefault();
  const f=new FormData(tf),depts=f.getAll("dept");
  if(!f.get("name")||!f.get("role")||!f.get("age")||!f.get("phone")||!depts.length)return say("다섯 항목을 모두 채워 주십시오.","err");
+ if(!/^01[016789]-\d{3,4}-\d{4}$/.test(f.get("phone")))return say("휴대폰 번호를 다시 확인해 주십시오. 예: 010-1234-5678","err");
  if(!f.get("agree"))return say("개인정보 수집·이용에 동의해 주셔야 신청할 수 있습니다.","err");
  if(!ready)return say("신청서 연결을 준비하고 있습니다. 곧 신청하실 수 있습니다.","err");
  const b=new URLSearchParams();
