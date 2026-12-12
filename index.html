@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14261d">
+<title>전농감리교회 교육부</title>
+<meta name="claude:search" content="교회 교육부를 소개하는 휴대폰용 웹앱입니다. 유아부부터 청년부까지 다섯 부서의 표어, 주제말씀, 예배 시간, 한 해 행사를 사진과 함께 부서별 화면으로 보여 주고, 교사 신청서로 이어집니다. 큰 사진 위에 흰 글씨를 얹고 아래 탭 메뉴를 둔 앱 형태의 교회 홈페이지입니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sunflower:wght@700&family=Gaegu:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f4,#0e1311);--sheet:light-dark(#ffffff,#171d1a);--ink:light-dark(#121614,#eef2ef);--soft:light-dark(#646b67,#a3aca7);
+--line:light-dark(#e3e8e5,#26302b);--chip:light-dark(#eef2f0,#212925);--green:#1f4d3a;--acc:light-dark(#1f4d3a,#8fd1a8);
+--tbd-bg:light-dark(#fff1b8,#4a3d00);--tbd-ink:light-dark(#6b5200,#ffe680);
+--safe-b:env(safe-area-inset-bottom,0px);--tab:64px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;letter-spacing:-.01em;padding-bottom:calc(var(--tab) + var(--safe-b))}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.03em}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:3px solid #8fd1a8;outline-offset:2px}
+img{display:block;max-width:100%}
+.tbd{display:inline-block;font-size:12px;font-weight:600;line-height:1.5;background:var(--tbd-bg);color:var(--tbd-ink);padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:2px;white-space:nowrap;letter-spacing:0}
+.photo .tbd{background:rgba(255,241,184,.92);color:#5a4500}
+
+/* 사진 머리 */
+.photo{position:relative;color:#fff;min-height:clamp(440px,78svh,760px);display:flex;align-items:flex-end;background:#14261d center/cover no-repeat;overflow:hidden}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,14,.55) 0%,rgba(10,18,14,0) 28%,rgba(10,18,14,.15) 50%,rgba(10,18,14,.88) 100%)}
+.photo.short{min-height:clamp(380px,62svh,620px)}
+.photo .in{position:relative;z-index:1;width:100%;max-width:1080px;margin:0 auto;padding:0 22px 34px}
+.photo .top{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;gap:9px;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 0;font-weight:700;font-size:15px;text-decoration:none}
+.photo .top img{width:22px}
+.photo .top{font-family:"Sunflower",sans-serif;font-weight:700;font-size:18px;letter-spacing:0}
+.dn{font-family:"Gaegu",cursive!important;font-weight:700!important;letter-spacing:0!important}
+.photo h1.dn{font-size:clamp(46px,12vw,72px);line-height:1}
+.dc b.dn{font-size:32px;line-height:1.05}
+h3.dn{font-size:25px!important;line-height:1.1}
+.when{display:flex;flex-direction:column;margin:2px 0 12px!important;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c,#1f4d3a) 11%,var(--sheet));border-left:4px solid var(--c,#1f4d3a);color:var(--ink)!important}
+.when b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.when span{font-size:15px;color:var(--soft)}
+.kicker{font-size:14px;font-weight:600;opacity:.85;margin-bottom:10px}
+.photo h1{font-size:clamp(34px,8.6vw,58px);font-weight:800;margin-bottom:16px}
+.photo h1,.photo .motto,.photo .kicker,.photo .s{text-shadow:0 2px 6px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.45)}
+.photo blockquote,.photo .top{text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.photo blockquote{margin:0;font-size:15.5px;line-height:1.6;opacity:.92;max-width:34em}
+.photo cite{display:block;font-style:normal;font-size:13px;opacity:.75;margin-top:4px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+.ph-empty{background:linear-gradient(135deg,var(--c) 0%,#14261d 85%)}
+.ph-empty .soon{position:absolute;z-index:1;top:50%;left:0;right:0;text-align:center;font-size:13px;opacity:.7;transform:translateY(-120%)}
+
+/* 본문 */
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.sec{padding:40px 0 8px}
+.sec>.wrap>h2{font-size:clamp(23px,5.6vw,30px);font-weight:800;margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 20px;font-size:15px}
+.card{background:var(--sheet);border-radius:20px;padding:22px 20px;margin-bottom:12px}
+.card h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.pillars{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.pillars .card{margin:0}
+
+/* 부서 넘기기 */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 18px 6px;margin:0 -18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.dc{flex:0 0 74%;max-width:300px;scroll-snap-align:start;aspect-ratio:4/5;border-radius:22px;overflow:hidden;position:relative;color:#fff;text-decoration:none;background:#14261d center/cover}
+.dc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78))}
+.dc .t{position:absolute;z-index:1;left:18px;right:18px;bottom:18px}
+.dc b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em}
+.dc span{font-size:14px;opacity:.85}
+.dc p{margin:8px 0 0;font-size:14px;line-height:1.5;opacity:.92}
+.dc.ph-empty .soon{transform:translateY(-200%)}
+.railnav{display:none;gap:8px;justify-content:flex-end;margin-top:12px}
+.railnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--sheet);color:var(--ink);font-size:18px;cursor:pointer}
+
+/* 함께하는 날 */
+.days{list-style:none;margin:0;padding:6px 20px;background:var(--sheet);border-radius:20px}
+.days li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.days li:last-child{border:0}
+.days time{flex:0 0 5.6em;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.days div{flex:1}
+.days em{display:block;font-style:normal;color:var(--soft);font-size:13px}
+
+/* 신청 띠 */
+.join{margin:28px 0 0;background:var(--green);color:#fff;border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;gap:16px}
+.join h2{font-size:22px;font-weight:800}
+.join p{margin:6px 0 0;opacity:.85;font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:14px;background:#fff;color:#14261d;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;width:100%}
+.btn.dark{background:var(--green);color:#fff}
+.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+
+/* 부서 화면 */
+.motto{font-size:clamp(19px,4.6vw,24px);font-weight:700;line-height:1.4;margin:0 0 8px}
+.motto+.s{margin:0;font-size:15px;opacity:.85}
+.verse{background:var(--sheet);border-radius:20px;padding:22px 20px;margin:0 0 12px;font-size:16px;line-height:1.75;border-left:4px solid var(--c)}
+.verse cite{display:block;font-style:normal;color:var(--soft);font-size:13.5px;margin-top:8px}
+.goals{list-style:none;margin:0;padding:0;counter-reset:g}
+.goals li{position:relative;padding:0 0 14px 34px;font-size:15.5px}
+.goals li:last-child{padding-bottom:0}
+@media(max-width:430px){.goals li{font-size:14.5px;padding-left:31px;letter-spacing:-.025em}.dgoal{padding:20px 16px}}
+.goals li::before{counter-increment:g;content:counter(g);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:var(--c);color:var(--ci);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tl li:last-child{border:0}
+.tl b{flex:0 0 3.4em;font-variant-numeric:tabular-nums;color:var(--c,var(--acc))}
+.list{margin:0;padding-left:1.1em;font-size:15px}
+.list li{margin-bottom:5px}
+.months{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:2px 20px;scrollbar-width:none}
+.months::-webkit-scrollbar{display:none}
+.months div{flex:0 0 auto;scroll-snap-align:start;background:color-mix(in srgb,var(--c,#1f4d3a) 11%,var(--sheet));border-radius:16px;padding:12px 14px;max-width:12em}
+.months i{display:block;font-style:normal;font-size:12.5px;color:var(--soft);font-weight:600}
+.months span{font-size:14.5px;font-weight:600;line-height:1.4;display:block}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+.gallery img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.gallery img:first-child{grid-column:1/-1;aspect-ratio:16/10}
+@media(max-width:759px){.gallery img:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:16/10}}
+.staff{display:flex;align-items:center;gap:12px}
+.staff .av{width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--ci);display:grid;place-items:center;font-weight:800;flex:none}
+.pager{display:flex;justify-content:space-between;gap:10px;padding:18px 2px 0}
+.pager a{text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;color:var(--soft)}
+
+/* 신청 */
+.fields{list-style:none;margin:0 0 18px;padding:0}
+.fields li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:16.5px}
+.fields li:last-child{border:0}
+.fields small{margin-left:auto;color:var(--soft);font-weight:400;font-size:13px}
+.consent dl{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px 12px;margin:0;font-size:14.5px}
+.consent dt{color:var(--soft)}.consent dd{margin:0}
+.note{font-size:13.5px;color:var(--soft);margin:10px 0 0;text-align:center}
+
+/* 아래 탭 */
+.tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;background:color-mix(in srgb,var(--sheet) 88%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+.tabs a{flex:1;height:var(--tab);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;font-size:11.5px;font-weight:600;color:var(--soft)}
+.tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current]{color:var(--ink)}
+.tabs a.apply{color:var(--acc)}
+footer{padding:34px 18px 26px;text-align:center;color:var(--soft);font-size:13px;line-height:1.7}
+footer b{color:var(--ink)}
+
+
+/* 메인 사진 넘김 */
+.slides{position:absolute;inset:0;overflow:hidden;background:#14261d}
+.slide{position:absolute;inset:-4%;background:center/cover no-repeat;opacity:0;transition:opacity 1.8s ease;will-change:transform,opacity}
+.slide.on{opacity:1}
+.slide{animation:kb 16s linear infinite alternate}
+.slide:nth-child(even){animation-name:kb2}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
+@keyframes kb2{from{transform:scale(1.12) translate(2%,1%)}to{transform:scale(1) translate(0,0)}}
+.photo::after{background:
+ linear-gradient(90deg,rgba(8,14,11,.55) 0%,rgba(8,14,11,0) 22%,rgba(8,14,11,0) 78%,rgba(8,14,11,.55) 100%),
+ linear-gradient(180deg,rgba(8,14,11,.6) 0%,rgba(8,14,11,0) 26%,rgba(8,14,11,0) 48%,rgba(8,14,11,.9) 100%),
+ radial-gradient(ellipse 120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
+.dots{display:flex;gap:6px;margin-top:20px}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.45);transition:width .4s,background .4s}
+.dots i.on{width:20px;background:#fff}
+.call{background:#14261d;color:#eef2ef;margin-top:40px;padding:52px 0 56px}
+.call .wrap{max-width:680px}
+.call h2{font-size:clamp(27px,6.6vw,38px);font-weight:800;color:#fff;margin-bottom:22px}
+.call p{margin:0 0 16px;font-size:16.5px;line-height:1.85;color:#d3ddd6}
+.call h3{font-size:19px;font-weight:700;color:#fff;margin:34px 0 8px;padding-top:26px;border-top:1px solid rgba(255,255,255,.16)}
+.call .lv{margin-bottom:14px}
+.vision{list-style:none;margin:0 0 26px;padding:0;counter-reset:v}
+.vision li{position:relative;padding:14px 0 14px 46px;font-size:18px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+.vision li::before{counter-increment:v;content:counter(v);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:#8fd1a8;color:#14261d;font-size:14px;font-weight:800;display:grid;place-items:center}
+.call .last{color:#fff;font-weight:600;margin-bottom:26px}
+.f{display:block;margin:0 0 16px;border:0;padding:0}
+.f>span,.f legend{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px;padding:0}
+.f legend small{font-weight:400}
+.f input{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:0 14px}
+.f input:focus{outline:2px solid #8fd1a8;border-color:transparent}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15.5px;cursor:pointer}
+.opts input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.opts input:focus-visible+span{outline:3px solid #8fd1a8;outline-offset:2px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:4px 0 18px;line-height:1.5}
+.agree input{width:22px;height:22px;flex:none;margin:0;accent-color:#1f4d3a}
+.note.err{color:#c0392b}.note.ok{color:var(--acc);font-weight:600}
+[data-view]{display:none}[data-view].on{display:block}
+
+@media(min-width:760px){
+ .gallery img:last-child:nth-child(even){grid-column:auto}
+ .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .call .btn{width:auto;display:inline-flex}
+ .dc{flex-basis:calc((100% - 36px)/3.3)}
+ .railnav{display:flex}
+ .join{flex-direction:row;align-items:center;justify-content:space-between}
+ .join .btn{width:auto}
+ .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .two .card{margin:0}
+ .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gallery img:first-child{grid-column:span 3;aspect-ratio:21/9}
+ .tabs{left:50%;right:auto;transform:translateX(-50%);bottom:16px;border-radius:20px;border:1px solid var(--line);width:min(420px,90vw);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+ body{padding-bottom:110px}
+}
+
+</style>
+</head>
+<body>
+<main>
+<!-- 메인 -->
+<div data-view="home">
+ <section class="photo" id="homePhoto">
+  <a class="top" href="#home"><img src="img/logo.png" alt="">전농감리교회 교육부</a>
+  <div class="in">
+   <div class="kicker">2027 교육부 표어</div>
+   <h1>말씀으로 심고<br>숲으로 자라는 세대</h1>
+   <blockquote>나는 심었고 아볼로는 물을 주었으되 오직 하나님은 자라나게 하셨나니<cite>고린도전서 3:6</cite></blockquote>
+   <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+ </section>
+
+ <section class="sec"><div class="wrap">
+  <h2>두 살부터 청년까지, 다섯 부서</h2>
+  <p class="sub">옆으로 넘기며 나이에 맞는 부서를 고르십시오.</p>
+  <div class="rail" id="rail"></div>
+  <div class="railnav"><button type="button" id="prev" aria-label="이전 부서">‹</button><button type="button" id="next" aria-label="다음 부서">›</button></div>
+ </div></section>
+
+ <section class="sec"><div class="wrap">
+  <h2>교육부는 이렇게 가꿉니다</h2>
+  <p class="sub">사람은 심고 물을 주고, 자라게 하시는 분은 하나님이십니다.</p>
+  <div class="pillars">
+   <div class="card"><h3>연령대별 신앙교육</h3><p>교육부는 부서마다 그 나이에 맞는 예배와 공과를 준비합니다. 머리와 몸과 마음, 관계와 삶 전체로 하나님을 만나는 통전적 영성을 함께 키워 갑니다.</p></div>
+   <div class="card"><h3>생명살림 신앙교육</h3><p>나와 이웃과 창조 세계를 함께 살리는 생명살림의 가치를 부서마다 교육과정 안에서 배우고 실천합니다.</p></div>
+  </div>
+ </div></section>
+
+ <section class="call"><div class="wrap">
+  <h2>교육은 백 년을 내다보고<br>심는 일입니다</h2>
+  <p>옛사람은 교육을 백년지대계라 불렀습니다. 한 해를 내다보면 곡식을 심고, 십 년을 내다보면 나무를 심고, 평생을 내다보면 사람을 심는다고 했습니다. 사람을 심는 일에는 지름길이 없습니다. 오늘 심은 말씀은 오늘 열매를 맺지 않습니다. 말씀은 한 사람의 평생에 뿌리를 내리고, 그 사람이 걸어갈 길이 되고, 다음 세대의 신앙으로 자랍니다.</p>
+  <p>교회교육은 프로그램이 아닙니다. 행사도 아닙니다. 예배 한 번, 공과 한 시간, 여름성경학교 사흘로 끝나는 일이 아닙니다. 교회교육은 그 자체로 하나의 신앙이며 예배입니다. 교사가 어린이의 이름을 불러 맞이할 때, 함께 찬양하고 기도할 때, 말씀을 나눌 때, 그 모든 시간이 하나님께 드리는 예배입니다.</p>
+  <p>전농교회 교육부는 아기는 아기의 몸짓과 언어로, 어린이는 어린이의 몸짓과 언어로, 청소년은 청소년의 몸짓과 언어로 함께 예배하고 교제하는 공동체를 꿈꿉니다. 아기부터 청소년까지, 그리고 모든 교사가 서로에게 말씀을 심으며 함께 숲을 이루어 가는 공동체를 꿈꿉니다. 교사는 가르치기만 하는 사람이 아닙니다. 교사도 어린이, 청소년과 함께 예배하며 자랍니다.</p>
+  <p>바울은 「나는 심었고 아볼로는 물을 주었으되 오직 하나님은 자라나게 하셨나니」라고 고백했습니다(고린도전서 3:6). 교사는 심고 물을 줍니다. 자라게 하시는 분은 하나님이십니다. 그래서 교사는 열매를 서둘러 거두려 하지 않습니다. 오늘 한 사람 곁에서 말씀을 심고, 하나님이 자라게 하실 날을 함께 기다립니다.</p>
+  <h3>생명살림의 비전</h3>
+  <p class="lv">전농교회 교육부는 생명살림의 비전을 품고 있습니다.</p>
+  <ol class="vision"><li>생명을 주신 하나님을 사랑합니다.</li><li>나와 이웃의 생명을 사랑합니다.</li><li>창조된 모든 생명을 사랑합니다.</li></ol>
+  <p class="last">신앙 안에서 나와 우리와 모든 생명이 서로를 살리는 생명살림의 숲, 그 숲으로 자라는 전농교회 교육부에 교사로 함께해 주십시오.</p>
+  <a class="btn" href="#apply">교사 신청하기</a>
+ </div></section>
+</div>
+
+<!-- 부서 목록 -->
+<div data-view="list">
+ <section class="sec" style="padding-top:calc(30px + env(safe-area-inset-top,0px))"><div class="wrap">
+  <h2>다섯 부서</h2>
+  <p class="sub">부서를 누르면 표어와 예배 시간, 한 해의 행사를 볼 수 있습니다.</p>
+  <div id="listCards"></div>
+ </div></section>
+</div>
+
+<!-- 부서 화면 -->
+<div data-view="dept" id="dept"></div>
+
+<!-- 교사 신청 -->
+<div data-view="apply">
+ <section class="photo short" id="applyPhoto">
+  <a class="top" href="#home"><img src="img/logo.png" alt="">전농감리교회 교육부</a>
+  <div class="in">
+   <div class="kicker">2027 교사 모집</div>
+   <h1>교사로 함께<br>섬겨 주십시오</h1>
+   <blockquote>교육부는 말씀을 심기 원하는 미래의 교사들을 언제나 환영합니다.</blockquote>
+  </div>
+ </section>
+ <section class="sec"><div class="wrap two">
+  <div class="card">
+   <h3>교사 신청서</h3>
+   <form id="tf" novalidate>
+    <label class="f"><span>이름</span><input name="name" autocomplete="name" required></label>
+    <fieldset class="f"><legend>직분</legend><div class="opts" id="roleOpts"></div></fieldset>
+    <label class="f"><span>나이</span><input name="age" type="number" inputmode="numeric" min="15" max="99" required></label>
+    <label class="f"><span>연락처</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
+    <fieldset class="f"><legend>희망 부서 <small>여럿 고를 수 있습니다</small></legend><div class="opts" id="deptOpts"></div></fieldset>
+    <label class="agree"><input type="checkbox" name="agree" required> 아래 개인정보 수집·이용 안내를 읽고 동의합니다.</label>
+    <button class="btn dark" type="submit" id="send">신청하기</button>
+    <p class="note" id="formNote" role="status"></p>
+   </form>
+  </div>
+  <div class="card consent">
+   <h3>개인정보 수집·이용 안내</h3>
+   <dl>
+    <dt>항목</dt><dd>이름, 직분, 나이, 연락처, 희망 부서</dd>
+    <dt>목적</dt><dd>교사 모집</dd>
+    <dt>보관</dt><dd>2027년 12월 31일까지 보관하고 지웁니다.</dd>
+    <dt>열람</dt><dd>교육부 담당 교역자</dd>
+   </dl>
+  </div>
+ </div></section>
+</div>
+</main>
+
+<footer>
+ <b>기독교대한감리회 전농교회 교육부</b><br>
+ 담임목사 이광섭 · 교육부 담당 안석현 전도사<br>
+ 서울시 동대문구 서울시립대로12길 99 전농감리교회<br>문의 전화<span class="tbd">확인 중</span>
+</footer>
+
+<nav class="tabs" aria-label="주 메뉴">
+ <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>교육부</a>
+ <a href="#list" data-tab="list"><svg viewBox="0 0 24 24"><path d="M12 21v-6"/><path d="M12 15c-4 0-6-2.5-6-5.5S8.5 3 12 3s6 3.5 6 6.5-2 5.5-6 5.5z"/></svg>부서</a>
+ <a href="#apply" data-tab="apply" class="apply"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h4"/></svg>교사 신청</a>
+</nav>
+
+<script>
+{
+/* 구글 설문 주소를 받으면 여기에 넣습니다 */
+const GFORM = {action:"https://docs.google.com/forms/d/e/1FAIpQLSfsT7RzZnorEaMJxxGTY1hvGE8CvuMmdwZH-Bla9bNabn4HWA/formResponse", name:"entry.1017229528", role:"entry.2052871893", age:"entry.291634880", phone:"entry.739502529", dept:"entry.684676109", agree:"entry.1797749763"};
+/* 구글 설문을 만든 뒤 formResponse 주소와 문항별 entry 번호를 위에 넣습니다 */
+/* 사진: 파일을 img 폴더에 넣고 이름을 적습니다. 비어 있으면 「사진 준비 중」으로 보입니다. */
+const PHOTO = {home:"img/home.jpg",apply:"img/children-4.jpg",infant:"img/infant.jpg",kinder:"",children:"img/children.jpg",youth:"",young:""};
+/* 메인 화면에서 차례로 넘어가는 사진 */
+const HOME_SLIDES = ["img/home.jpg","img/infant.jpg","img/children.jpg","img/infant-2.jpg","img/children-4.jpg"];
+/* 교사 신청 화면에서 넘어가는 사진 */
+const APPLY_SLIDES = ["img/children-4.jpg","img/infant-2.jpg","img/children-3.jpg","img/infant-5.jpg"];
+const GALLERY = {infant:["img/infant-2.jpg","img/infant-3.jpg","img/infant-4.jpg","img/infant-5.jpg"],children:["img/children-3.jpg","img/children-2.jpg","img/children-4.jpg"]};
+
+const T = '<span class="tbd">확인 중</span>';
+const D = [
+ {id:"infant",name:"유아부",age:"2~4세 아기와 부모님",c:"#ffd91a",ci:"#2b2400",
+  motto:"하나님 생명 쏘옥~ 사이좋게 꼬옥~",sub:"생명의 하나님 안에서 하나되는 우리",
+  verse:[["너희와 너희의 자손이 살려거든, 생명을 택하여라.","신명기 30:19, 새번역"],["성령이 여러분을 평화의 띠로 묶어서 하나가 되게 해주신 것을, 힘써 지키십시오.","에베소서 4:3, 새번역"]],
+  card:"아기와 부모님이 함께 예배하며 하나님의 사랑을 몸으로 느낍니다.",
+  goals:["예배 안에서 하나님을 만나고,<br>예배드리는 일을 기쁨으로 여깁니다.","생일잔치와 신체활동으로<br>아기와 부모님이 함께 어울리는 기쁨을 누립니다.","나와 친구가 모두 하나님의 소중한 자녀임을 알고,<br>서로 사랑하고 축복합니다.","이웃이 우리를 보고<br>예수님의 사랑을 알 수 있도록 자랍니다."],
+  place:"2층 유아부실",when:"주일 오전 11시",sched:[["10:55","아기와 부모님 맞이하기"],["11:00","예배: 찬양과 율동, 기도, 설교, 봉헌"],["11:45","반별 모임과 간식"],["12:00","마침"]],
+  learn:["공과: 바이블 ON","첫째 주일: 생일잔치와 신체활동","넷째 주일: 매듭기도회","분기마다 말씀챈트 찬양 발표회"],
+  events:[["3월","종려주일·부활절 연합예배"],["5월","어린이주일·어버이주일"],["6월","환경선교주일"],["8월","여름성경학교"],["10월","세계성찬주일 애찬예배·가을나들이"],["11월","추수감사 연합예배·대림절 활동"],["12월","성탄 발표회·성탄축하예배"]],
+  staff:"이양선 전도사",head:"권향인 권사"},
+ {id:"kinder",name:"유치부",age:"5~7세 어린이",c:"#8fd16a",ci:"#132b0b",
+  motto:"예수님 말씀 따라 더불어 숲을 이루는 우리",sub:"예수님이 걸으신 길을 친구와 함께 따라 걸으며, 서로 사랑하는 숲을 이루어 갑니다",
+  verse:[["새 계명을 너희에게 주노니 서로 사랑하라 내가 너희를 사랑한 것 같이 너희도 서로 사랑하라","요한복음 13:34"]],
+  card:"예수님을 보고 따라 하며, 친구와 함께 서로 사랑하는 법을 배웁니다.",
+  goals:["예배에서 예수님의 말씀과 삶을 만나고,<br>예수님을 따라 서로 사랑하는 어린이로 자랍니다.","교회 공동체 안에서 친구, 교사와 서로 사랑하며<br>함께하는 기쁨을 누립니다.","지구주일과 생명살림 교육으로<br>나와 친구와 창조 세계를 함께 사랑합니다."],
+  place:"1층 유치부실",when:"주일 오전 11시",sched:[["10:40","어린이 환영"],["11:00","예배: 사도신경송, 찬양, 기도, 설교, 봉헌"],["11:30","공과"]],
+  learn:["공과: 바이블 온 2027","달마다 말씀 암송과 시상","사순절 어린이 탄소금식운동","대림절 어드벤트 캘린더","가정통신문 발행"],
+  events:[["3월","사순절 십자가 만들기·부활란 나눔"],["5월","어린이주일 행사·봄 산책 생태교육"],["6월","환경선교주일 분리배출 교육"],["7월","여름성경학교"],["9월","녹색시장"],["10월","세계성찬주일 애찬식·한가위 활동"],["11월","감사카드·감사나무, 대림절 장식"],["12월","성탄 발표회·성탄축하예배"]],
+  staff:"박민아 전도사",head:"유지연 권사"},
+ {id:"children",name:"아동부",age:"8~13세 어린이",c:"#2e8f41",ci:"#ffffff",
+  motto:"말씀으로 쑥쑥, 함께 모여 숲이 되는 우리",sub:"말씀으로 자라는 나무들이 모여 숲이 됩니다",
+  verse:[["오직 사랑 안에서 참된 것을 하여 범사에 그에게까지 자랄지라 그는 머리니 곧 그리스도라","에베소서 4:15"]],
+  card:"말씀으로 한 명 한 명 자라고, 친구와 교사와 함께 숲을 이룹니다.",
+  goals:["예배와 공과로 말씀을 배우고 삶에 옮겨,<br>그리스도를 닮아 자라는 어린이가 됩니다.","교회 공동체 안에서 친구, 교사와 서로 연결되어 함께 자라는<br>기쁨을 누립니다.","지구주일과 생명살림 교육으로<br>나와 이웃과 창조 세계를 함께 살립니다."],
+  place:"2층 아동부실",when:"주일 오전 11시",sched:[["10:40","어린이 환영"],["11:00","예배: 사도신경송, 찬양, 기도, 봉헌, 성경봉독, 찬양대 특송, 설교"],["11:30","분반 공과"],["12:00","마침"]],
+  learn:["공과: 가스펠 프렌즈","사순절 탄소금식","대림절 묵상 달력","생명살림 교육"],
+  events:[["1월","생명살림 축제"],["3월","부활란 나눔"],["5월","어린이주일·봄 운동회"],["6월","어린이 찬양제"],["7월","여름성경학교"],["9월","성경골든벨"],["11월","감사카드·천국초청축제"],["12월","성탄축하예배·연말시상식"]],
+  staff:"안석현 전도사",head:"최정화 권사"},
+ {id:"youth",name:"청소년부",age:"13~19세 청소년",c:"#0a6aa1",ci:"#ffffff",
+  motto:"예수 안에서 평화를 얻고, 세상 속에서 용기 있게 살아가는 청소년부",sub:"",
+  verse:[["너희는 세상에서 시련을 당할 것이다. 그러나 용기를 내어라. 내가 세상을 이겼다.","요한복음 16:33, 새번역"]],
+  card:"걱정 많은 시대에 예수님 안에서 평화를 얻고, 용기 있게 살아갑니다.",
+  goals:["믿음의 뜻을 이해하고,<br>시련 속에서도 삶에서 그리스도의 평화를 누립니다.","예배와 부서 활동으로 서로를 존중하며<br>평화를 이루는 공동체가 됩니다.","세상 가운데 평화를 전하고 살아 내는<br>하나님 나라의 일꾼으로 자랍니다."],
+  place:"지하 1층 중예배실",when:"주일 오전 11시",sched:[["11:00","예배: 찬양, 사도신경, 기도, 성경봉독, 설교, 봉헌"],["11:30","분반 모임"],["12:00","마침"]],
+  learn:["공과: 하나님의 마음(기쁨, 슬픔, 분노, 기다리심)","사순절·대림절 절기 교육","분기마다 환경선교예배","매일 QT 나눔"],
+  events:[["3월","고난주간 새벽예배·부활주일"],["5월","봄소풍"],["6월","환경선교주일 예배와 교육"],["10월","가을소풍"],["11월","추수감사주일 환대식·장학금 전달식"],["12월","대림절 절기 교육·성탄축하예배"],["방학","여름·겨울 수련회"]],
+  staff:"김중연 전도사",head:"황경욱 권사"},
+ {id:"young",name:"청년부",age:"20세 이상 청년",c:"#66308f",ci:"#ffffff",
+  motto:"다시, 길 위에 서다",sub:"믿음의 길로 나아가는 청년부",
+  verse:[["푯대를 향하여 그리스도 예수 안에서 하나님이 위에서 부르신 부름의 상을 위하여 달려가노라","빌립보서 3:14"]],
+  card:"아직 다 이루지 못했다는 고백으로, 믿음의 길에 다시 섭니다.",
+  goals:["교회력과 봉헌의 뜻을 알고 신령과 진정으로 예배하며,<br>예배 안에서 믿음의 길을 다시 찾습니다.","한 해에 한 과정 이상 배워,<br>믿는 바를 이해하고 삶으로 옮깁니다.","셀 안에서 교제와 실천을 나누고,<br>오랫동안 예배에 나오지 못한 청년을 한 해 동안 섬깁니다."],
+  place:"지하 1층 중예배실",when:"주일 오후 2시",sched:[["13:30","예배당 앞에서 맞이하기"],["14:00","청년예배"],["15:10","셀 모임"]],
+  learn:["새청년반: 교역자가 5주 동안 가르칩니다(1월)","생명살림 신앙학교: 토요일 오후 1시, 5주(2~3월)","TBC 성서연구(신약): 토요일 오후 1시, 25주(4월 개강)","격월 첫째 주일 청년예배 성찬(6월부터)"],
+  events:[["1월","새청년반·겨울수련회"],["2~3월","생명살림 신앙학교"],["4월","TBC 성서연구 개강"],["5월","셀 소풍"],["8월","여름수련회"],["9월","셀 소풍"],["11월","정기총회·장학금 전달식"],["12월","성탄축하예배"]],
+  staff:"안석현 전도사",head:"이용익 장로"}
+];
+const DAYS=[["1월 3일","졸업·진급예배","전 부서"],["2월 14일","세대통합예배: 진급통합예배"+T,"전 세대"],["2월 10일~3월 27일","사순절 탄소 금식","전 부서"],["3월 28일","부활주일","전 부서"],["5월 2일","어린이주일","유아·유치·아동부"],["5월 9일","세대통합예배: 가정의 달"+T,"전 세대"],["6월 13일","환경선교주일","전 부서"],["7~8월","여름성경학교","유아·유치·아동부"],["9월 12일","세대통합예배: 교육부 보고예배"+T,"전 세대"],["12월 19일","성탄 발표회","유아·유치·아동부"],["12월 25일","성탄절","전 부서"]];
+
+
+const $=s=>document.querySelector(s);
+const bg=(el,src,c)=>{if(src){el.style.backgroundImage=`url("${src}")`}else{el.classList.add("ph-empty");el.style.setProperty("--c",c||"#2f7d4a");el.insertAdjacentHTML("afterbegin",'<div class="soon">사진 준비 중</div>')}};
+const shows={};
+const slideshow=(el,list,key,dotsEl)=>{
+ clearInterval(shows[key]);list=list.filter(Boolean);
+ if(!list.length)return bg(el,"",el.dataset.c);
+ el.insertAdjacentHTML("afterbegin",`<div class="slides">${list.map((s,k)=>`<div class="slide${k?"":" on"}" style="background-image:url('${s}')"></div>`).join("")}</div>`);
+ const sl=el.querySelectorAll(".slide");let ds=[];
+ if(dotsEl){dotsEl.innerHTML=list.map((_,k)=>`<i${k?"":' class="on"'}></i>`).join("");ds=dotsEl.querySelectorAll("i")}
+ let n=0;
+ if(sl.length>1)shows[key]=setInterval(()=>{sl[n].classList.remove("on");ds[n]&&ds[n].classList.remove("on");n=(n+1)%sl.length;sl[n].classList.add("on");ds[n]&&ds[n].classList.add("on")},5500);
+};
+slideshow($("#homePhoto"),HOME_SLIDES.length?HOME_SLIDES:[PHOTO.home],"home",$("#dots"));
+slideshow($("#applyPhoto"),APPLY_SLIDES,"apply");
+
+const card=d=>`<a class="dc" href="#${d.id}" data-ph="${d.id}" style="--c:${d.c}"><div class="t"><b class="dn">${d.name}</b><span>${d.age}</span><p>${d.card}</p></div></a>`;
+$("#rail").innerHTML=D.map(card).join("");
+$("#listCards").innerHTML=D.map(d=>`<a class="card" href="#${d.id}" style="display:flex;gap:14px;align-items:center;text-decoration:none;--c:${d.c}"><span class="dc" data-ph="${d.id}" style="flex:0 0 76px;aspect-ratio:1;border-radius:16px;--c:${d.c}"></span><span><h3 class="dn" style="margin:0">${d.name}</h3><p>${d.age} · ${d.when} · ${d.place}</p></span></a>`).join("");
+document.querySelectorAll("[data-ph]").forEach(el=>{const d=D.find(x=>x.id===el.dataset.ph);if(PHOTO[d.id])el.style.backgroundImage=`url("${PHOTO[d.id]}")`;else el.style.background=`linear-gradient(135deg,${d.c},#14261d 90%)`});
+
+const rail=$("#rail"),step=()=>rail.querySelector(".dc").offsetWidth+12;
+$("#prev").addEventListener("click",()=>rail.scrollBy({left:-step(),behavior:"smooth"}));
+$("#next").addEventListener("click",()=>rail.scrollBy({left:step(),behavior:"smooth"}));
+
+const deptView=i=>{
+ const d=D[i],pv=D[(i+4)%5],nx=D[(i+1)%5],g=GALLERY[d.id]||[];
+ return `<section class="photo short" id="dPhoto">
+  <a class="top" href="#home"><img src="img/logo.png" alt="">전농감리교회 교육부</a>
+  <div class="in"><div class="kicker"><span class="dot" style="--c:${d.c}"></span>${d.age}</div><h1 class="dn">${d.name}</h1><p class="motto">${d.motto}</p>${d.sub?`<p class="s">${d.sub}</p>`:""}</div>
+ </section>
+ <section class="sec" style="--c:${d.c};--ci:${d.ci}"><div class="wrap">
+  ${d.verse.map(v=>`<blockquote class="verse">${v[0]}<cite>${v[1]}</cite></blockquote>`).join("")}
+  <div class="two">
+   <div class="card"><h3>2027 ${d.name} 비전</h3><ol class="goals">${d.goals.map(x=>`<li>${x}</li>`).join("")}</ol></div>
+   <div class="card"><h3>주일 모임</h3><p class="when"><b>${d.when}</b><span>${d.place}</span></p><ul class="tl">${d.sched.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>한 해의 행사</h3><div class="months">${d.events.map(x=>`<div><i>${x[0]}</i><span>${x[1]}</span></div>`).join("")}</div></div>
+  ${g.length?`<div class="card"><h3>${d.name}의 모습</h3><div class="gallery">${g.map(s=>`<img src="${s}" alt="${d.name} 활동 사진" loading="lazy">`).join("")}</div></div>`:""}
+  <div class="two">
+   <div class="card"><h3>배움</h3><ul class="list">${d.learn.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+   <div class="card"><h3>섬기는 분</h3><ul class="tl"><li><b style="flex-basis:5.5em;color:var(--soft)">담당 교역자</b><span>${d.staff}</span></li><li><b style="flex-basis:5.5em;color:var(--soft)">부장</b><span>${d.head}</span></li></ul></div>
+  </div>
+  ${d.id==="young"?"":`<div class="join" style="margin-top:12px"><div><h2>${d.name} 교사로 섬기기</h2><p>${d.name}에서 함께 섬길 교사를 찾습니다.</p></div><a class="btn" href="#apply">교사 신청하기</a></div>`}
+  <div class="pager"><a href="#${pv.id}">‹ ${pv.name}</a><a href="#${nx.id}">${nx.name} ›</a></div>
+ </div></section>`;
+};
+
+const ROLES=["청년","집사","권사"],DEPTS=D.filter(d=>d.id!=="young");
+$("#roleOpts").innerHTML=ROLES.map(r=>`<label><input type="radio" name="role" value="${r}"><span>${r}</span></label>`).join("");
+$("#deptOpts").innerHTML=DEPTS.map(d=>`<label><input type="checkbox" name="dept" value="${d.name}"><span>${d.name}</span></label>`).join("");
+const tf=$("#tf"),fn=$("#formNote"),say=(t,c)=>{fn.textContent=t;fn.className="note "+(c||"")};
+const ready=GFORM.action.startsWith("https://docs.google.com/forms/")&&GFORM.name&&GFORM.role&&GFORM.age&&GFORM.phone&&GFORM.dept;
+if(!ready)say("신청서 연결을 준비하고 있습니다. 곧 신청하실 수 있습니다.");
+tf.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const f=new FormData(tf),depts=f.getAll("dept");
+ if(!f.get("name")||!f.get("role")||!f.get("age")||!f.get("phone")||!depts.length)return say("다섯 항목을 모두 채워 주십시오.","err");
+ if(!f.get("agree"))return say("개인정보 수집·이용에 동의해 주셔야 신청할 수 있습니다.","err");
+ if(!ready)return say("신청서 연결을 준비하고 있습니다. 곧 신청하실 수 있습니다.","err");
+ const b=new URLSearchParams();
+ b.append(GFORM.name,f.get("name"));b.append(GFORM.role,f.get("role"));b.append(GFORM.age,f.get("age"));b.append(GFORM.phone,f.get("phone"));
+ depts.forEach(d=>b.append(GFORM.dept,d));if(GFORM.agree)b.append(GFORM.agree,"예, 동의합니다");
+ $("#send").disabled=true;say("보내는 중입니다.");
+ try{await fetch(GFORM.action,{method:"POST",mode:"no-cors",body:b});tf.reset();say("신청이 접수되었습니다. 교육부 담당 교역자가 연락드리겠습니다. 감사합니다.","ok")}
+ catch(_){say("보내지 못했습니다. 잠시 뒤 다시 시도해 주십시오.","err")}
+ finally{$("#send").disabled=false}
+});
+
+const route=()=>{
+ const h=location.hash.slice(1)||"home";
+ const i=D.findIndex(d=>d.id===h);
+ const view=i>=0?"dept":(["list","apply"].includes(h)?h:"home");
+ document.querySelectorAll("[data-view]").forEach(v=>v.classList.toggle("on",v.dataset.view===view));
+ if(i>=0){$("#dept").innerHTML=deptView(i);const dp=$("#dPhoto");dp.dataset.c=D[i].c;slideshow(dp,[PHOTO[D[i].id],...(GALLERY[D[i].id]||[])],"dept")}else clearInterval(shows.dept);
+ const tab=view==="dept"?"list":view;
+ document.querySelectorAll("[data-tab]").forEach(a=>{if(a.dataset.tab===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.title=(i>=0?D[i].name+" · ":view==="apply"?"교사 신청 · ":view==="list"?"부서 · ":"")+"전농감리교회 교육부";
+ window.scrollTo(0,0);
+};
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
