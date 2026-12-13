@@ -414,7 +414,7 @@ const deptView=i=>{
  </div></section>`;
 };
 
-const ROLES=["청년","집사","권사"],DEPTS=D.filter(d=>d.id!=="young");
+const ROLES=["청년","성도","집사","권사"],DEPTS=D.filter(d=>d.id!=="young");
 $("#roleOpts").innerHTML=ROLES.map(r=>`<label><input type="radio" name="role" value="${r}"><span>${r}</span></label>`).join("");
 $("#deptOpts").innerHTML=DEPTS.map(d=>`<label><input type="checkbox" name="dept" value="${d.name}"><span>${d.name}</span></label>`).join("");
 const ph=document.querySelector('#tf input[name="phone"]');
